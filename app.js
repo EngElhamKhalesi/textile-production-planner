@@ -52,7 +52,7 @@
   if (sceneStatus) sceneStatus.textContent = 'نمای شماتیک سه‌بعدی اختیاری است؛ برنامه‌ریز اصلی آماده است.';
   const optionalScene = window.TextilePlannerScene;
   if (optionalScene && typeof optionalScene.initScene === 'function') {
-    try { optionalScene.initScene($('sceneHost'), sceneStatus, $('machineName'), $('machineDetail')); } catch (error) { console.warn('Optional scene skipped', error); }
+    try { optionalScene.initScene($('sceneHost'), sceneStatus, $('machineName'), $('machineDetail'), current()); } catch (error) { console.warn('Optional scene skipped', error); }
   }
 
 })();
