@@ -1,1 +1,1 @@
-{"name":"textile-planner-github","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check scene.js && node --check data.js"}}
+{"name":"textile-planner-github","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check scene.js && node --check glb-loader.js && node --check data.js"}}
