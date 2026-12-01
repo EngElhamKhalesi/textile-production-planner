@@ -25,9 +25,10 @@
         var width = Math.max(host.clientWidth || 640, 320);
         var height = Math.max(host.clientHeight || 420, 400);
         var scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xe9f0ed);
-        var camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
-        camera.position.set(28, 24, 30);
+        scene.background = new THREE.Color(0xe2ece9);
+        // A wider FOV and a deliberate diagonal position keep the 50 x 30 m layout visible on load.
+        var camera = new THREE.PerspectiveCamera(52, width / height, 0.1, 240);
+        camera.position.set(34, 28, 36);
         var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
         renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 2));
         renderer.setSize(width, height, false);
@@ -43,11 +44,11 @@
         scene.add(key);
         var floor = new THREE.Mesh(
           new THREE.BoxGeometry(50, 0.25, 30),
-          new THREE.MeshStandardMaterial({ color: 0xd7e4df, roughness: 0.9 })
+          new THREE.MeshStandardMaterial({ color: 0xc5d5d0, roughness: 0.9 })
         );
         floor.position.y = -0.2;
         scene.add(floor);
-        var grid = new THREE.GridHelper(50, 10, 0x7f9b96, 0xb9cbc6);
+        var grid = new THREE.GridHelper(50, 10, 0x526c70, 0x8fa7a1);
         grid.position.y = -0.05;
         scene.add(grid);
 
@@ -68,13 +69,16 @@
           scene.add(mesh);
           clickable.push(mesh);
         });
-        var controls = global.THREE.OrbitControls ? new THREE.OrbitControls(camera, renderer.domElement) : null;
+        var controls = global.THREE.OrbitControls ? new global.THREE.OrbitControls(camera, renderer.domElement) : null;
+        // Always establish a camera direction, even when OrbitControls is unavailable.
+        camera.lookAt(0, 0, 0);
         if (controls) {
           controls.target.set(0, 1, 0);
+          camera.lookAt(controls.target);
           controls.enableDamping = true;
           controls.maxPolarAngle = Math.PI / 2.05;
           controls.minDistance = 15;
-          controls.maxDistance = 70;
+          controls.maxDistance = 90;
         }
         var raycaster = new THREE.Raycaster();
         var pointer = new THREE.Vector2();
